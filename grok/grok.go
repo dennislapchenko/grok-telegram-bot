@@ -56,10 +56,10 @@ A valid emoji must be used as the content of the tg-emoji tag. The emoji will be
 `
 
 type ChatRequest struct {
-	Messages    []models.ChatMessage `json:"messages"`
-	Model       string               `json:"model"`
-	Stream      bool                 `json:"stream"`
-	Temperature float64              `json:"temperature"`
+	Messages    []models.ChatMessageExpanded `json:"messages"`
+	Model       string                       `json:"model"`
+	Stream      bool                         `json:"stream"`
+	Temperature float64                      `json:"temperature"`
 }
 
 type Choice struct {
@@ -82,18 +82,28 @@ func CallGrok(cfg *config.Config, chatID int64, query string, hist *history.Chat
 		systemPrompt = defaultSystem
 	}
 
-	systemMessage := models.ChatMessage{
-		Role:    "system",
-		Content: systemPrompt,
+	systemMessage := models.ChatMessageExpanded{
+		Role: "system",
+		Content: []models.ChatMessageContent{
+			{
+				Type: "text",
+				Text: systemPrompt,
+			},
+		},
 	}
 
-	userMessage := models.ChatMessage{
-		Role:    "user",
-		Content: query,
+	userMessage := models.ChatMessageExpanded{
+		Role: "user",
+		Content: []models.ChatMessageContent{
+			{
+				Type: "text",
+				Text: query,
+			},
+		},
 	}
 
 	messages := hist.Get(chatID)
-	messages = append([]models.ChatMessage{systemMessage}, messages...)
+	messages = append([]models.ChatMessageExpanded{systemMessage}, messages...)
 	messages = append(messages, userMessage)
 	chatReq := ChatRequest{
 		Messages:    messages,
@@ -135,9 +145,14 @@ func CallGrok(cfg *config.Config, chatID int64, query string, hist *history.Chat
 	responseText := parsed.Choices[0].Message.Content
 	logrus.Infof("Response: %s", responseText)
 
-	assistantMsg := models.ChatMessage{
-		Role:    "assistant",
-		Content: responseText,
+	assistantMsg := models.ChatMessageExpanded{
+		Role: "assistant",
+		Content: []models.ChatMessageContent{
+			{
+				Type: "text",
+				Text: responseText,
+			},
+		},
 	}
 
 	hist.Add(chatID, userMessage)

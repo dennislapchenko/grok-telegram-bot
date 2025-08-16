@@ -10,14 +10,14 @@ const maxHistory = 100
 
 type ChatHistory struct {
 	mu sync.Mutex
-	h  map[int64][]models.ChatMessage
+	h  map[int64][]models.ChatMessageExpanded
 }
 
 func NewChatHistory() *ChatHistory {
-	return &ChatHistory{h: make(map[int64][]models.ChatMessage)}
+	return &ChatHistory{h: make(map[int64][]models.ChatMessageExpanded)}
 }
 
-func (ch *ChatHistory) Add(chatID int64, msg models.ChatMessage) {
+func (ch *ChatHistory) Add(chatID int64, msg models.ChatMessageExpanded) {
 	ch.mu.Lock()
 	defer ch.mu.Unlock()
 	ch.h[chatID] = append(ch.h[chatID], msg)
@@ -26,10 +26,10 @@ func (ch *ChatHistory) Add(chatID int64, msg models.ChatMessage) {
 	}
 }
 
-func (ch *ChatHistory) Get(chatID int64) []models.ChatMessage {
+func (ch *ChatHistory) Get(chatID int64) []models.ChatMessageExpanded {
 	ch.mu.Lock()
 	defer ch.mu.Unlock()
-	return append([]models.ChatMessage{}, ch.h[chatID]...)
+	return append([]models.ChatMessageExpanded{}, ch.h[chatID]...)
 }
 
 func (ch *ChatHistory) Clear(chatID int64) {
