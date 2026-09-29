@@ -3,7 +3,7 @@ package history
 import (
 	"sync"
 
-	"github.com/dennislapchenko/grok-telegram-bot/models"
+	"github.com/denisolnce/grok-telegram-bot/models"
 )
 
 const maxHistory = 100

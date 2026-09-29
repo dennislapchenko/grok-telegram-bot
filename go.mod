@@ -1,4 +1,4 @@
-module github.com/dennislapchenko/grok-telegram-bot
+module github.com/denisolnce/grok-telegram-bot
 
 go 1.24.4
 

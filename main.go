@@ -3,9 +3,9 @@ package main
 import (
 	"log"
 
-	"github.com/dennislapchenko/grok-telegram-bot/bot"
-	"github.com/dennislapchenko/grok-telegram-bot/config"
-	"github.com/dennislapchenko/grok-telegram-bot/history"
+	"github.com/denisolnce/grok-telegram-bot/bot"
+	"github.com/denisolnce/grok-telegram-bot/config"
+	"github.com/denisolnce/grok-telegram-bot/history"
 )
 
 func main() {

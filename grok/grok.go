@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/dennislapchenko/grok-telegram-bot/config"
-	"github.com/dennislapchenko/grok-telegram-bot/history"
-	"github.com/dennislapchenko/grok-telegram-bot/models"
+	"github.com/denisolnce/grok-telegram-bot/config"
+	"github.com/denisolnce/grok-telegram-bot/history"
+	"github.com/denisolnce/grok-telegram-bot/models"
 	"github.com/sirupsen/logrus"
 )
 

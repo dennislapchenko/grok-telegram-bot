@@ -9,9 +9,9 @@ import (
 	"syscall"
 	"unicode/utf8"
 
-	"github.com/dennislapchenko/grok-telegram-bot/config"
-	"github.com/dennislapchenko/grok-telegram-bot/grok"
-	"github.com/dennislapchenko/grok-telegram-bot/history"
+	"github.com/denisolnce/grok-telegram-bot/config"
+	"github.com/denisolnce/grok-telegram-bot/grok"
+	"github.com/denisolnce/grok-telegram-bot/history"
 	tgbotapi "github.com/go-telegram-bot-api/telegram-bot-api/v5"
 	"github.com/sirupsen/logrus"
 )
